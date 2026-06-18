@@ -16,8 +16,6 @@
 
 package com.google.samples.apps.nowinandroid.interests.impl
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.navigation.testing.invoke
 import com.google.samples.apps.nowinandroid.core.domain.GetFollowableTopicsUseCase
 import com.google.samples.apps.nowinandroid.core.model.data.FollowableTopic
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
@@ -67,9 +65,6 @@ class InterestsViewModelTest {
     @Before
     fun setup() {
         viewModel = InterestsViewModel(
-            savedStateHandle = SavedStateHandle(
-                route = InterestsNavKey(initialTopicId = testInputTopics[0].topic.id),
-            ),
             userDataRepository = userDataRepository,
             getFollowableTopics = getFollowableTopicsUseCase,
             InterestsNavKey(initialTopicId = testInputTopics[0].topic.id),
@@ -111,7 +106,6 @@ class InterestsViewModelTest {
         assertEquals(
             InterestsUiState.Interests(
                 topics = testOutputTopics,
-                selectedTopicId = testInputTopics[0].topic.id,
             ),
             viewModel.uiState.value,
         )
@@ -142,7 +136,6 @@ class InterestsViewModelTest {
         assertEquals(
             InterestsUiState.Interests(
                 topics = testInputTopics,
-                selectedTopicId = testInputTopics[0].topic.id,
             ),
             viewModel.uiState.value,
         )
