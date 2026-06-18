@@ -26,6 +26,7 @@ import com.google.samples.apps.nowinandroid.feature.interests.api.navigation.Int
 import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsDetailPlaceholder
 import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsScreen
 import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsViewModel
+import com.google.samples.apps.nowinandroid.feature.topic.api.navigation.TopicNavKey
 import com.google.samples.apps.nowinandroid.feature.topic.api.navigation.navigateToTopic
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -38,9 +39,12 @@ fun EntryProviderScope<NavKey>.interestsEntry(navigator: Navigator) {
         val viewModel = hiltViewModel<InterestsViewModel, InterestsViewModel.Factory> {
             it.create(key)
         }
+        val selectedTopicId = navigator.state.currentSubStack
+            .filterIsInstance<TopicNavKey>()
+            .lastOrNull()?.id
         InterestsScreen(
-            // TODO: This event should either be provided by the ViewModel or by the navigator, not both
             onTopicClick = navigator::navigateToTopic,
+            selectedTopicId = selectedTopicId,
 
             // TODO: This should be dynamically calculated based on the rendering scene
             //  See https://github.com/android/nav3-recipes/commit/488f4811791ca3ed7192f4fe3c86e7371b32ebdc#diff-374e02026cdd2f68057dd940f203dc4ba7319930b33e9555c61af7e072211cabR89
