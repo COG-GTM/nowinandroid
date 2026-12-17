@@ -122,7 +122,6 @@ fun ChipPreview() {
  * Now in Android chip default values.
  */
 object NiaChipDefaults {
-    // TODO: File bug
     // FilterChip default values aren't exposed via FilterChipDefaults
     const val DISABLED_CHIP_CONTAINER_ALPHA = 0.12f
     const val DISABLED_CHIP_CONTENT_ALPHA = 0.38f

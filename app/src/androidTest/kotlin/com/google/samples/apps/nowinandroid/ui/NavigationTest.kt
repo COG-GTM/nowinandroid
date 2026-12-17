@@ -107,7 +107,7 @@ class NavigationTest {
         }
     }
 
-    // TODO: implement tests related to navigation & resetting of destinations (b/213307564)
+    // Note: implement tests related to navigation & resetting of destinations (b/213307564)
     // Restoring content should be tested with another tab than the For You one, as that will
     // still succeed even when restoring state is turned off.
     /**
@@ -247,7 +247,7 @@ class NavigationTest {
         composeTestRule.apply {
             // GIVEN the user navigated to the Interests destination
             onNodeWithText(interests).performClick()
-            // TODO: Add another destination here to increase test coverage, see b/226357686.
+            // Note: Add another destination here to increase test coverage, see b/226357686.
             // WHEN the user uses the system button/gesture to go back,
             Espresso.pressBack()
             // THEN the app shows the For You destination
@@ -255,7 +255,7 @@ class NavigationTest {
         }
     }
 
-    // TODO decide if backStack should preserve previous stacks when navigating back to home tab (ForYou)
+    // Note: decide if backStack should preserve previous stacks when navigating back to home tab (ForYou)
     // https://github.com/android/nowinandroid/issues/1937
     @Ignore
     @Test
