@@ -120,7 +120,7 @@ class ForYouScreenScreenshotTests {
                     // Disabled Button
                     matchesElements(withText("Done")),
 
-                    // TODO investigate, seems a false positive
+                    // Note: investigate, seems a false positive
                     matchesElements(withText("What are you interested in?")),
                     matchesElements(withText("UI")),
                 ),

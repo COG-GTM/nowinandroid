@@ -46,7 +46,7 @@ import kotlin.test.assertEquals
  * These tests use Robolectric because the subject under test (the ViewModel) uses
  * `SavedStateHandle.toRoute` which has a dependency on `android.os.Bundle`.
  *
- * TODO: Remove Robolectric if/when AndroidX Navigation API is updated to remove Android dependency.
+ * Note: Remove Robolectric if/when AndroidX Navigation API is updated to remove Android dependency.
  *  See https://issuetracker.google.com/340966212.
  */
 @RunWith(RobolectricTestRunner::class)

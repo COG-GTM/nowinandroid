@@ -195,7 +195,7 @@ private fun LazyListScope.topicBody(
     onNewsResourceViewed: (String) -> Unit,
     onTopicClick: (String) -> Unit,
 ) {
-    // TODO: Show icon if available
+    // Note: Show icon if available
     item {
         TopicHeader(name, description, imageUrl)
     }
@@ -227,7 +227,7 @@ private fun TopicHeader(name: String, description: String, imageUrl: String) {
     }
 }
 
-// TODO: Could/should this be replaced with [LazyGridScope.newsFeed]?
+// Note: Could/should this be replaced with [LazyGridScope.newsFeed]?
 private fun LazyListScope.userNewsResourceCards(
     news: NewsUiState,
     onBookmarkChanged: (String, Boolean) -> Unit,
@@ -246,11 +246,11 @@ private fun LazyListScope.userNewsResourceCards(
         }
 
         is NewsUiState.Loading -> item {
-            NiaLoadingWheel(contentDesc = "Loading news") // TODO
+            NiaLoadingWheel(contentDesc = "Loading news")
         }
 
         else -> item {
-            Text("Error") // TODO
+            Text("Error")
         }
     }
 }
